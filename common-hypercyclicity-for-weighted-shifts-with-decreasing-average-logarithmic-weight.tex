@@ -1,0 +1,598 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\supp}{supp}
+\title[Common hypercyclicity for weighted shifts]{Common hypercyclicity for weighted shifts\protect\\ with decreasing average logarithmic weight}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We study weighted backward shifts on $c_0$ and $\ell^q$, $1\le q<\infty$, through the logarithm $g(n)$ of the product of the first $n$ weights. When $g$ is nondecreasing, $g(n)/n$ is nonincreasing, and $g(n)\ge cn^\gamma$ for some constants $c,\gamma>0$, all such shifts share a dense $G_\delta$ set of common hypercyclic vectors. For $g(n)=an^b$ with $0<a,b\le1$ and complex scalars, this recovers a result of He that answers Question~10 of Costa Jr., Ernst, Mestiri, and Mouze. For the family $an^b$, we next study frequent visits and finite products. A vector is upper frequently hypercyclic only for a parameter set of Hausdorff dimension zero. Covering conditions characterize the compact parameter sets with a common upper frequently hypercyclic vector, as well as those with a common hypercyclic vector for finite products. A parameter set admits a common frequently hypercyclic vector if and only if it is countable, has a single exponent, and has coefficients bounded away from zero. For products with fixed exponents $b_1,\ldots,b_D$ and coefficients in nondegenerate compact intervals of $(0,1]$, the condition is $b_1+\cdots+b_D\le1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be $c_0(\N_0)$ or $\ell^q(\N_0)$, $1\le q<\infty$, over $\C$, where $\N_0=\{0,1,\ldots\}$. A weighted backward shift with positive weights $w_1,w_2,\ldots$ acts by $(Tx)_j=w_{j+1}x_{j+1}$. We describe it through its \emph{profile} $g(n)=\log(w_1\cdots w_n)$, with $g(0)=0$, and write $T_g$ for the shift with profile $g$:
+\begin{equation}\label{power}
+ (T_g x)_j=e^{g(j+1)-g(j)}x_{j+1},\qquad
+ (T_g^n x)_j=e^{g(n+j)-g(j)}x_{n+j}.
+\end{equation}
+A vector is hypercyclic for an operator if its orbit is dense, and common hypercyclic for a family of operators if it is hypercyclic for each member. The time at which the orbit comes close to a target may depend on the operator.
+
+Abakumov and Gordon~\cite{AG} build common hypercyclic vectors for scalar multiples of the backward shift, and Costakis and Sambarino~\cite{CS} give a general criterion for common hypercyclicity. Bayart, Costa Jr.\ and Menet~\cite{BCM} relate common hypercyclicity to the dimension of the parameter set, including for products of shifts with profile $an^b$ and fixed $b$. Costa Jr.~\cite{CostaSelf} treats the critical case. Costa Jr., Ernst, Mestiri and Mouze~\cite[Example~2.2, Remark~2.4 and Question~10]{CEMM} study the lines $a=1$ and $a=b$ in the power family $g(n)=an^b$, and ask whether the full square $0<a,b\le1$ admits a common hypercyclic vector. He~\cite{He} answers this question. He proves that on $c_0$ and on every $\ell^q$, $1\le q<\infty$, over the real or complex field, the vectors hypercyclic for every shift with profile $an^b$, $(a,b)\in(0,1]^2$, form a dense $G_\delta$ set.
+
+We establish the same conclusion for a broader family defined by two monotonicity conditions and one lower growth bound on the profile. The weights carry no parameter and no smoothness assumption.
+
+\begin{thm}\label{main}
+Let $\mathcal G$ consist of all real sequences $g$ with $g(0)=0$ for which
+\begin{enumerate}
+\item $g$ is nondecreasing and $g(n)/n$ is nonincreasing for $n\ge1$,
+\item $g(n)\ge\alpha n^\gamma$ for $n\ge1$, for some $\alpha>0$ and $0<\gamma\le1$ depending on $g$.
+\end{enumerate}
+The common hypercyclic vectors of $(T_g)_{g\in\mathcal G}$ form a dense $G_\delta$ subset of $X$.
+\end{thm}
+
+In terms of the weights, condition~(1) means every weight is at least one and the geometric mean of the first $n$ weights does not increase with $n$. Condition~(2) means the product of the first $n$ weights grows at least like a stretched exponential.
+
+\begin{cor}\label{powercor}
+The conclusion holds simultaneously for all $g(n)=an^b$ with $a>0$ and $0<b\le1$. One vector can be chosen to work on every space $X$ above.
+\end{cor}
+
+We give the proof at the end of Section~\ref{ratesec}. For $(a,b)\in(0,1]^2$ and complex scalars, Corollary~\ref{powercor} recovers He's theorem~\cite{He}. When $b=1$, the shifts are positive multiples of the unweighted backward shift with factors $e^a>1$, as in~\cite{AG}.
+
+The construction works as follows. To approximate a target $y$ supported in $\{0,\ldots,d\}$ at time $n$ under $T_g$, we place a block in the vector at coordinates $n,\ldots,n+d$. This block is a copy of $y$ whose $j$th entry is divided by $e^{g(n+j)-g(j)}$. Because one vector must serve all $g$ together, we build the block at time $n$ using $e^{(n+j)c}$ in place of $e^{g(n+j)}$, for a trial rate $c$. Such a block serves those profiles $g$ whose average $h(k)=g(k)/k$ stays very close to $c$ across the block. We choose the times and rates so that every $g$ is caught by some block. Although $h$ is nonincreasing, it can drop sharply; if the trial rates increase from block to block, $h$ can slip past all of them without staying close to any single one. We therefore make the rates decrease instead. At the first block whose last coordinate has $h$ at least equal to the rate there, the average $h$ stays between two consecutive rates on the entire block, and consecutive rates lie close together. We let the rates decrease slowly enough that the total exponent $tc(t)$ still increases. This growth bound lets us control the contribution of later blocks at time $t$.
+
+Sections~\ref{frequent} and~\ref{products} turn to the power family under two stronger conditions. In Section~\ref{frequent}, the orbit must visit every nonempty open set along a time set of positive upper density (upper frequent hypercyclicity) or positive lower density (frequent hypercyclicity). A vector is upper frequently hypercyclic only for a set of parameters of Hausdorff dimension zero (Theorem~\ref{ufhc}). Theorem~\ref{uppercover} gives a covering condition characterizing the parameter sets with a common upper frequently hypercyclic vector, assuming the exponents lie in an interval of length less than one. Corollary~\ref{cantor} constructs two Cantor sets of Hausdorff dimension zero: one passes the test and the other fails it. Thus the dimension of the parameter set—the focus of~\cite{BCM} for common hypercyclicity—does not settle upper frequent hypercyclicity. Theorem~\ref{fhc} proves that a common frequently hypercyclic vector exists if and only if the parameter set is countable, has a single exponent, and has coefficients bounded away from zero. All densities in these results are ordinary densities; weighted densities for fixed $b$ are studied in~\cite{ShUFHC}.
+
+In Section~\ref{products}, several shifts act componentwise on $X^D$ and must reach their targets at the same time. Theorem~\ref{product} gives a covering condition on the profiles that is both necessary and sufficient for a compact parameter set. Theorem~\ref{box} applies this to fixed exponents $b_1,\ldots,b_D$ and independent coefficients, showing that a common hypercyclic vector exists if and only if $b_1+\cdots+b_D\le1$. The sufficiency proof uses a space-filling curve, extending Costa Jr.'s approach for equal exponents~\cite{CostaSelf} to a curve with a distinct H\"older exponent in each coordinate.
+
+\section{A decreasing sequence of rates}\label{ratesec}
+
+Fix $0<\alpha\le A$ and $0<\gamma\le1$. Let $\mathcal K$ be the set of all $g\in\mathcal G$ satisfying
+\[
+ g(n)\ge\alpha n^\gamma\quad(n\ge1),\qquad g(1)\le A .
+\]
+For $g\in\mathcal K$, write $h(n)=g(n)/n$ for $n\ge1$. Since $h$ is nonincreasing, we have $h\le h(1)\le A$ and $g(j+1)\le(j+1)h(j)=g(j)+h(j)$ for $j\ge1$. It follows that
+\[
+ 0\le g(j+1)-g(j)\le A,\qquad \alpha n^\gamma\le g(n)\le An,
+\]
+and $\norm{T_g^n}\le e^{An}$ by~\eqref{power}. Equip $\mathcal K$ with the topology of pointwise convergence. The space $\mathcal K$ is compact because it is a closed subset of $\prod_{n\ge0}[0,An]$. For each fixed $n$ and $x$, the map $g\mapsto T_g^n x$ is continuous on $\mathcal K$: for finitely supported $x$ this follows directly from~\eqref{power}, and the general case follows from $\norm{T_g^n}\le e^{An}$.
+
+The next lemma constructs the decreasing rates. Here $c(t)$ is the rate at time $t$ and $H(t)=tc(t)$ is the total exponent.
+
+\begin{lem}\label{rate}
+Put $\sigma=\gamma/2$. For any $v>0$ and every sufficiently large integer $N$, there is a decreasing positive rate $c$ on $[N,\infty)$ with $c(N)>A$ and
+\begin{align}
+ 0\le -tc'(t)&\le v, & H'(t)&\ge\sigma c(t),\qquad H(t)=tc(t),\label{rates}\\
+ c(t)&\ge \tfrac12\alpha t^{\gamma-1},&
+ c(t)&<\alpha t^{\gamma-1}\quad\text{for all sufficiently large }t.\label{eventual}
+\end{align}
+Moreover $t^{1-\gamma}c(t)\to\tfrac12\alpha$ as $t\to\infty$.
+\end{lem}
+\begin{proof}
+Let $u$ solve on $[N,\infty)$ the differential equation
+\[
+ -tu'(t)=\min\{v/2,(1-\sigma)u(t)\},\qquad u(N)=2A,
+\]
+and set $c(t)=\tfrac12\alpha t^{\gamma-1}+u(t)$. Viewed as a function of $\log t$, $u$ decreases at constant rate $v/2$ until it reaches $v/(2(1-\sigma))$, and from that point on it is a constant multiple of $t^{\sigma-1}$; if $2A$ starts below that threshold, the second regime applies immediately. Thus $u$ is positive and decreasing, $u(t)=O(t^{\sigma-1})$ as $t\to\infty$, and
+\[
+ (tu(t))'=u(t)+tu'(t)\ge\sigma u(t).
+\]
+Hence $c$ is positive and decreasing, and $c(N)\ge2A>A$. Moreover,
+\[
+ -tc'(t)=\tfrac12\alpha(1-\gamma)t^{\gamma-1}-tu'(t)\le\tfrac12\alpha(1-\gamma)N^{\gamma-1}+v/2 .
+\]
+The first term on the right is zero when $\gamma=1$ and at most $v/2$ for large $N$ when $\gamma<1$. This yields the first inequality in~\eqref{rates}. For the second inequality,
+\[
+ H'(t)=\tfrac12\alpha\gamma t^{\gamma-1}+(tu(t))'\ge\sigma\bigl(\tfrac12\alpha t^{\gamma-1}+u(t)\bigr)=\sigma c(t),
+\]
+since $\sigma<\gamma$. Finally, $c(t)\ge\tfrac12\alpha t^{\gamma-1}$ because $u>0$, and $u(t)=O(t^{\sigma-1})=o(t^{\gamma-1})$ gives $t^{1-\gamma}c(t)\to\tfrac12\alpha$, so $c(t)<\alpha t^{\gamma-1}$ for large $t$.
+\end{proof}
+
+The second lemma implements the block construction from the introduction for a single target and for all $g$ near a given profile $g_*$.
+
+\begin{lem}\label{finite}
+Let $y\in X$ be supported in $\{0,\ldots,d\}$ and let $\varepsilon>0$. There exists $\eta>0$ such that for every $g_*\in\mathcal K$ the following assertion holds. Given a finitely supported $z$ and $r>0$, there exist a finitely supported $w$ with $\norm{w}<r$ and an integer $M$ such that
+\[
+ \min_{0\le n\le M}\norm{T_g^n(z+w)-y}<\varepsilon
+ \quad\text{whenever}\quad
+ g\in\mathcal K,\quad \max_{0\le j\le d}|g(j)-g_*(j)|\le\eta .
+\]
+\end{lem}
+
+\begin{proof}
+\emph{Constants.} Pick $0<\eta<1$ so that $(e^{2\eta}-1)\norm{y}<\varepsilon/2$. Set
+\[
+ \theta=\sigma/4,\qquad
+ \kappa=\alpha\min\{\theta,(1-2^{-\sigma})/2\},\qquad U=e^{Ad}\norm{y},
+\]
+and choose an integer $S>d$ large enough that
+\begin{equation}\label{tailchoice}
+ Ue^{2\eta}\sum_{k\ge1}\exp(-\kappa(kS)^\gamma)<\varepsilon/2.
+\end{equation}
+These constants depend only on $y$, $\varepsilon$, and the parameters of $\mathcal K$.
+
+Now fix $g_*$, $z$, and $r$. Apply Lemma~\ref{rate} with $v=\eta/(2(S+d))$ and with an integer $N>S+d$ larger than the support of $z$ and satisfying $U\sum_{n\ge N}\exp(-\alpha n^\gamma/2)<r$. Set $n_i=N+iS$ and $c_i=c(n_i)$ for $i\ge0$. Since $-c'(t)\le v/t$ and $n_{i-1}\ge N>S+d$, for every $i\ge1$ we have
+\begin{equation}\label{rate_step}
+ (n_i+d)(c_{i-1}-c_i)
+ \le (n_i+d)v S/n_{i-1}\le 2vS\le\eta.
+\end{equation}
+By the final claim of Lemma~\ref{rate}, $c(t)=\tfrac12\alpha t^{\gamma-1}+o(t^{\gamma-1})$. This refines the second bound in~\eqref{eventual} to $c(t)\le\alpha(t+d)^{\gamma-1}$ for large $t$, so we can fix $L$ with $c_L\le\alpha(n_L+d)^{\gamma-1}$.
+
+\emph{The vector.} Place a block at each time $n_i$ using rate $c_i$:
+\begin{equation}\label{blocks}
+ w_{n_i+j}=y_j e^{g_*(j)-(n_i+j)c_i},\qquad 0\le j\le d,\quad 0\le i\le L.
+\end{equation}
+Set all remaining entries of $w$ to zero. The blocks have disjoint supports because $S>d$. Since $g_*(j)\le Ad$ and $(n_i+j)c_i\ge n_ic_i\ge\tfrac12\alpha n_i^\gamma$ by~\eqref{eventual}, the $i$th block has norm at most $Ue^{-\alpha n_i^\gamma/2}$, hence $\norm{w}<r$. Set $M=n_L$.
+
+\emph{The index.} Fix $g\in\mathcal K$ with $\max_{0\le j\le d}|g(j)-g_*(j)|\le\eta$, and let $i$ be the first index satisfying
+\[
+ h(n_i+d)\ge c_i .
+\]
+We have $i\ge1$, since $h(n_0+d)\le h(1)\le A<c_0$, and $i\le L$, since $h(n_L+d)\ge\alpha(n_L+d)^{\gamma-1}\ge c_L$. Let $0\le j\le d$. Because $n_{i-1}+d<n_i\le n_i+j\le n_i+d$ and $h$ is nonincreasing,
+\[
+ c_i\le h(n_i+d)\le h(n_i+j)\le h(n_{i-1}+d)<c_{i-1}.
+\]
+Multiplying by $n_i+j$ and applying~\eqref{rate_step} gives
+\begin{equation}\label{trap}
+ 0\le g(n_i+j)-(n_i+j)c_i\le\eta .
+\end{equation}
+We show that $\norm{T_g^n(z+w)-y}<\varepsilon$ for $n=n_i$.
+
+\emph{The target coordinates.} The shift $T_g^n$ kills $z$ and every block before the $i$th, as their supports lie below $n$. By~\eqref{power} and~\eqref{blocks}, for $0\le j\le d$,
+\[
+ (T_g^n w)_j=y_j\exp\bigl\{[g_*(j)-g(j)]+[g(n+j)-(n+j)c_i]\bigr\},
+\]
+and by~\eqref{trap} the exponent lies in $[-\eta,2\eta]$. Thus coordinates $0,\ldots,d$ of $T_g^n(z+w)-y$ have norm at most $(e^{2\eta}-1)\norm{y}<\varepsilon/2$.
+
+\emph{The later blocks.} Let $l>i$ and $0\le j\le d$, and set $t=n_l+j$ and $m=t-n$, so $m\ge(l-i)S>d$. Entry $m$ of $T_g^n w$ is
+\[
+ y_j\exp\{g_*(j)+g(t)-g(m)-tc_l\},
+\]
+and $tc_l\ge tc(t)=H(t)$ because $c$ is decreasing. We claim that
+\begin{equation}\label{tail}
+ g(t)-g(m)-H(t)\le 2\eta-\kappa m^\gamma.
+\end{equation}
+Assuming~\eqref{tail}, the $l$th block contributes to $T_g^n w$ a vector of norm at most $Ue^{2\eta}\exp(-\kappa((l-i)S)^\gamma)$. By the triangle inequality and~\eqref{tailchoice}, all later blocks together contribute less than $\varepsilon/2$, completing the proof of the lemma.
+
+\emph{Proof of~\eqref{tail}.} Note two bounds. First, $g(m)=mh(m)\ge mh(t)$ because $m\le t$. Second, since $t\ge n_i>n_{i-1}+d$,
+\[
+ h(t)\le h(n_{i-1}+d)<c_{i-1}\le c(n)+\eta/n
+\]
+by~\eqref{rate_step}.
+
+Case 1: $m\ge n$. Combining the two bounds gives
+\[
+ g(t)-g(m)\le (t-m)h(t)=n h(t)\le H(n)+\eta.
+\]
+By~\eqref{rates}, $(\log H)'\ge\sigma/t$, so $H(t)\ge(t/n)^\sigma H(n)\ge2^\sigma H(n)$ since $t=n+m\ge2n$. Using $H(t)\ge\tfrac12\alpha t^\gamma$ from~\eqref{eventual}, we obtain
+\[
+ H(t)-H(n)\ge(1-2^{-\sigma})H(t)\ge \tfrac12(1-2^{-\sigma})\alpha m^\gamma\ge\kappa m^\gamma .
+\]
+Hence $g(t)-g(m)-H(t)\le\eta-\kappa m^\gamma$.
+
+Case 2: $m<n$. Since $g(m)\ge\alpha m^\gamma$ as well, we can write $g(m)\ge(1-\theta)mh(t)+\theta\alpha m^\gamma$. Therefore
+\[
+ g(t)-g(m)\le(n+\theta m)h(t)-\theta\alpha m^\gamma
+ \le H(n)+\theta m c(n)+2\eta-\theta\alpha m^\gamma,
+\]
+where the second step uses $h(t)\le c(n)+\eta/n$ and $n+\theta m\le2n$. On $[n,t]$, the function $H$ is nondecreasing and $t<2n$, so $c(s)=H(s)/s\ge H(n)/(2n)=c(n)/2$ there. Integrating~\eqref{rates} gives
+\[
+ H(t)-H(n)\ge\sigma m c(n)/2=2\theta mc(n).
+\]
+Consequently, $g(t)-g(m)-H(t)\le2\eta-\theta mc(n)-\theta\alpha m^\gamma\le2\eta-\kappa m^\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Given a compact set $C\subset\mathcal K$, a vector $y\in X$, and $\varepsilon>0$, let $\mathcal U(C,y,\varepsilon)$ be the set of vectors $x\in X$ such that each $g\in C$ has some time $n$ with $\norm{T_g^n x-y}<\varepsilon$. For fixed $x$, the sets $\{g\in C:\min_{0\le n\le M}\norm{T_g^nx-y}<\varepsilon\}$ are open in $C$ and increase with $M$, so compactness gives
+\[
+ \mathcal U(C,y,\varepsilon)=\bigcup_{M\ge0}\left\{x:\max_{g\in C}\min_{0\le n\le M}\norm{T_g^n x-y}<\varepsilon\right\}.
+\]
+Each maximum on the right is an $e^{AM}$-Lipschitz function of $x$, so $\mathcal U(C,y,\varepsilon)$ is open.
+
+Now let $y$ be finitely supported and let $\eta$ come from Lemma~\ref{finite}. The open sets $\{g\in\mathcal K:\max_{0\le j\le d}|g(j)-g_*(j)|<\eta\}$, $g_*\in\mathcal K$, cover $\mathcal K$, so compactness leaves a finite subcover. Enlarge each chosen set to the closed set $\{g\in\mathcal K:\max_{0\le j\le d}|g(j)-g_*(j)|\le\eta\}$. On each of these finitely many closed sets, $\mathcal U$ is dense by Lemma~\ref{finite} and the density of finitely supported vectors in $X$. Their finite intersection is $\mathcal U(\mathcal K,y,\varepsilon)$, which is therefore open and dense.
+
+Finally, intersect the sets $\mathcal U(\mathcal K,y,\varepsilon)$ over a countable dense set of finitely supported targets $y$, over $\varepsilon=1/s$ for $s\in\N$, and over the classes $\mathcal K$ with $\alpha=\gamma=1/k$ and $A=k$ for $k\in\N$. These classes cover $\mathcal G$, so the intersection is precisely the set of common hypercyclic vectors of $(T_g)_{g\in\mathcal G}$. By the Baire category theorem, it is a dense $G_\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{powercor}]
+For each $k\in\N$, the profiles $an^b$ with $1/k\le a\le k$ and $1/k\le b\le1$ form a compact subset $C_k$ of the class $\mathcal K$ with $\alpha=\gamma=1/k$ and $A=k$. The common hypercyclic vectors for the power family form the intersection of the open sets $\mathcal U(C_k,y,1/s)$ over $k,s\in\N$ and over a countable dense set of finitely supported targets $y$. This $G_\delta$ set contains the dense set from Theorem~\ref{main}.
+
+For the second claim, apply Theorem~\ref{main} on $\ell^1$. Because the natural inclusion of $\ell^1$ into each of the other spaces is continuous with dense range and commutes with every shift, a common hypercyclic vector in $\ell^1$ is common hypercyclic in each of them.
+\end{proof}
+
+\section{Positive densities of visits}\label{frequent}
+Throughout this section and the next, set $P=(0,1]^2$, $p=(a,b)$, $g_p(n)=an^b$, and $T_p=T_{g_p}$. We call $a$ the coefficient and $b$ the exponent of $p$, and write $e_0=(1,0,0,\ldots)$. A \emph{visit} of $x$ to a set $V$ under $T_p$ is an integer $n$ such that $T_p^n x\in V$. A vector $x$ is upper frequently hypercyclic for $T_p$ if for every nonempty open set $V$, its visits to $V$ have positive upper asymptotic density; it is frequently hypercyclic if those visits have positive lower asymptotic density. All densities below are ordinary asymptotic densities, giving equal weight to each integer.
+
+A visit to the ball of radius $1/4$ around $e_0$ at time $t$ pins down $g_p(t)$ up to a bounded error, while $g_p(t)$ itself grows at least as a power of $t$. Two parameters that share two such visits at well-separated times must therefore lie close together. A set of visits of positive density in $[N,2N)$ contains a positive fraction of all pairs of times, so a bounded number of small balls covers all parameters with that many visits. This leads to the next theorem.
+
+\begin{thm}\label{ufhc}
+For any $x\in X$ the set of parameters $p\in P$ for which $x$ is upper frequently hypercyclic for $T_p$ has Hausdorff dimension zero.
+\end{thm}
+\begin{proof}
+Fix $\alpha,\gamma\in(0,1]$ and a rational number $0<\delta<1$, and set $K=[\alpha,1]\times[\gamma,1]$. For $N=2^k$, define
+\[
+ A_p(N)=\{N\le n<2N:\norm{T_p^n x-e_0}<1/4\},\qquad E_N=\{p\in K:|A_p(N)|\ge\delta N\}.
+\]
+Suppose $x$ is upper frequently hypercyclic for $T_p$. Then $|A_p(N)|\ge\delta N$ for infinitely many dyadic $N$ and some rational $\delta$: if $|A_p(2^k)|/2^k\to0$, then the number of visits to $B(e_0,1/4)$ up to time $M$ is $o(M)$. Thus the parameter set in question lies inside the union of $\limsup_k E_{2^k}$ over rational $\delta$ and over $\alpha=\gamma=1/j$ for $j\in\N$. It suffices to show that each set $\limsup_k E_{2^k}$ has Hausdorff dimension zero.
+
+\emph{Separated pairs.} Let $p\in E_N$ and list $A_p(N)$ in increasing order. Pick $n$ in the first quarter of the list and $m$ in the last quarter. At least half of the list falls between them, so $m-n\ge\delta N/3$ for large $N$, giving at least $c_\delta N^2$ such pairs $n<m$ for a constant $c_\delta>0$ depending only on $\delta$. Call these the separated pairs of $p$.
+
+\emph{Parameters sharing a separated pair lie close.} Suppose $p=(a,b)$ and $p'=(a',b')$ in $K$ share a separated pair $n<m$. At either time $t\in\{n,m\}$, coordinate zero of $T_p^tx$ equals $e^{g_p(t)}x_t$, and likewise for $p'$. Hence
+\[
+ \tfrac34<e^{g_p(t)}|x_t|<\tfrac54,\qquad \tfrac34<e^{g_{p'}(t)}|x_t|<\tfrac54,\qquad |g_p(t)-g_{p'}(t)|\le\log(5/3).
+\]
+Both $g_p(t)$ and $g_{p'}(t)$ are at least $\alpha N^\gamma$. Taking logarithms and applying the mean value theorem gives
+\[
+ |\log a-\log a'+(b-b')\log t|\le \frac{\log(5/3)}{\alpha N^\gamma}.
+\]
+Subtracting the inequalities for $t=n$ and $t=m$, and using $m/n\ge1+\delta/6$, we obtain
+\[
+ |b-b'|\le C N^{-\gamma},\qquad\text{and hence}\qquad
+ |a-a'|\le|\log a-\log a'|\le C (\log N)N^{-\gamma},
+\]
+for a constant $C$ depending on $\alpha,\gamma,\delta$.
+
+\emph{Covering.} Choose a maximal subset of $E_N$ whose points are pairwise at distance greater than $C'(\log N)N^{-\gamma}$, with $C'$ chosen large enough that, by the previous step, distinct chosen points share no separated pair. Each chosen point has at least $c_\delta N^2$ separated pairs, whereas $[N,2N)$ contains at most $N^2$ pairs in total. At most $1/c_\delta$ points are chosen, and by maximality the closed balls of radius $C'(\log N)N^{-\gamma}$ centered at them cover $E_N$. For every $s>0$, the sum over dyadic $N$ of the $s$th powers of these ball diameters converges. Therefore $\limsup_k E_{2^k}$ has $s$-dimensional Hausdorff measure zero for every $s>0$.
+\end{proof}
+
+\subsection*{An exact test for upper frequent visits on strips}
+
+The covering argument above admits a converse when the exponents of the parameter set span an interval of length strictly less than one. This covers every compact subset of $P$. Below, $B(p,r)$ denotes the open Euclidean ball. The criterion requires each point of $K$ to belong to infinitely many balls along a single sequence, which may depend on the point.
+
+\begin{thm}\label{uppercover}
+Let $\varnothing\ne K\subset P$ and suppose
+\[
+   \Delta=\sup_{(a,b)\in K} b-\inf_{(a,b)\in K} b<1 .
+\]
+There is a common upper frequently hypercyclic vector for $K$ if and only if there are sequences $(p_{ik})_{k\ge1}$ in $K$, $i\ge1$, such that
+\begin{equation}\label{upperlist}
+          K\subset\bigcup_{i\ge1}\limsup_{k\to\infty} B(p_{ik},e^{-k}).
+\end{equation}
+Necessity holds without the restriction on $\Delta$. In the converse one vector works simultaneously in $\ell^q$ for every $1\le q<\infty$ and in $c_0$.
+\end{thm}
+
+Necessity rearranges the covering from Theorem~\ref{ufhc}. For sufficiency, we build the vector in epochs. The centers $p_{jk}$ with $L\le k<BL$ form the tasks of one epoch. Each task gets a time interval, and we place blocks there using the center's profile. Any parameter within $e^{-k}$ of the center has nearly the same profile throughout the epoch, since $e^{-k}$ is much smaller than the reciprocal of these times, so it is served by the same blocks. Within an epoch, we serve first the task whose profile is smallest at the current time. Later blocks in the epoch then use larger profiles, which makes them small when an earlier block is read. The assumption $\Delta<1$ controls the comparison between blocks from different epochs.
+
+\begin{proof}
+\emph{Necessity.} Let $x$ be a common upper frequently hypercyclic vector for $K$. Fix $j\in\N$ and a rational $0<\delta<1$, and apply the proof of Theorem~\ref{ufhc} to $K\cap[1/j,1]^2$, selecting maximal separated subsets inside this intersection. For large $l$, the parameters in $K\cap[1/j,1]^2$ with at least $\delta2^l$ visits to $B(e_0,1/4)$ in $[2^l,2^{l+1})$ are covered by a bounded number of balls of radius at most $Cl2^{-l/j}$ centered in $K\cap[1/j,1]^2$. Set $k=\lfloor l(\log 2)/(2j)\rfloor$. For large $l$, these balls lie inside the balls of radius $e^{-k}$ with the same centers, and each $k$ corresponds to a bounded number of values of $l$. Hence there is a bounded number of balls of radius $e^{-k}$ for each $k$. Distribute them among finitely many sequences indexed by $k$, filling any spare slots with arbitrary points of $K$. Every $p\in K\cap[1/j,1]^2$ meeting the density threshold $\delta$ lies in these balls for infinitely many $k$, so it lies in infinitely many balls of one of the finitely many sequences. Taking the union over $j$ and $\delta$ yields~\eqref{upperlist}.
+
+\emph{Sufficiency.} Assume $\Delta<1$ and~\eqref{upperlist}.
+
+\emph{Step 1: the sequences.} For each sequence $(p_{ik})_k$ and each $r\in\N$, form a modified sequence by keeping the centers lying in $[1/r,1]^2$ at their original indices $k$, and replacing every other term by a fixed kept center; if no center lies in $[1/r,1]^2$, form no sequence. These modified sequences still satisfy~\eqref{upperlist}. Indeed, if $p\in K$ lies in $B(p_{ik},e^{-k})$ for infinitely many $k$, then those centers converge to $p$, so all but finitely many of them lie in $[1/r,1]^2$ once $1/r$ is smaller than both coordinates of $p$.
+
+Index by $j\ge1$ all triples consisting of one modified sequence, written $(p_{jk})_k$, a target $y_j$ from a countable dense subset of finitely supported vectors in $\ell^1$, and a tolerance $\varepsilon_j=1/s$ with $s\in\N$. Let $h_j>0$ be a lower bound for both coordinates of every $p_{jk}$, suppose $y_j$ is supported in $\{0,\ldots,d_j\}$, and set $U_j=e^{d_j}\norm{y_j}_1$. Pick an integer $S_j>d_j$ such that
+\[
+               U_j\sum_{\mu\ge1}e^{-h_j(\mu S_j)^{h_j}}<\varepsilon_j/3.
+\]
+
+\emph{Step 2: epochs, scales and tasks.} Choose an integer $B$ with $2/B<1-\Delta$, set $R=8$, and pick $u>0$ with $2u\log R<1$. Each power $L$ of $B$ defines an epoch. Its scales are
+\[
+              N=R^\rho,\qquad uL\le \rho\le 2uL,\quad \rho\in\N ,
+\]
+and its tasks are the centers $p_{jk}$ with $L\le k<BL$ and $1\le j\le J(L)$. Here $J(L)\to\infty$ slowly enough that for every $j\le J(L)$,
+\[
+       2^j,\ S_j,\ d_j,\ U_j\le L,\qquad h_j\ge H_L=L^{-1/2}.
+\]
+Because $B>2$, distinct epochs use distinct scales. The bounds below hold for large $L$, so we drop finitely many initial epochs.
+
+\emph{Step 3: intervals.} Fix $0<\vartheta<\min(1,u/[4(B-1)])$ and set $w_j=\vartheta2^{-j}$. Inside an epoch, process scales in increasing order. At scale $N$, start with $s=N$. While $s<3N/2$ and tasks remain in the epoch, pick among \emph{all} remaining tasks of the epoch one, say $p=p_{jk}$, that minimizes $g_p(s)$, where the power function is evaluated at the real number $s$. Assign this task the interval $[s,s+w_jN)$, remove it from the remaining list, and update $s$ to $s+w_jN$. Every interval lies inside $[N,2N)$ because $w_j\le1/2$. Every task of the epoch receives an interval: the numbers $w_j$ over all tasks in the epoch sum to at most $\vartheta(B-1)L<uL/4$, whereas each scale where tasks remain allocates intervals of total length at least $N/2$, and there are at least $uL-1$ scales. For large $L$, the tasks are exhausted before the scales run out.
+
+\emph{Step 4: the vector.} Within the interval $[s,s+w_jN)$ of task $p=p_{jk}$, the starts are the integers $m=\lceil s\rceil+\mu S_j$, $\mu=0,1,\ldots$, satisfying $m+d_j<s+w_jN/2$. The second half of the interval stays empty. At each start, place the block
+\[
+       x_{m+l}=(y_j)_l\exp\{g_p(l)-g_p(m+l)\},\qquad 0\le l\le d_j,
+\]
+and set all other entries of $x$ to zero. The blocks have disjoint supports, and $T_p^m x$ matches $y_j$ on $\{0,\ldots,d_j\}$ at each start $m$. If $t=m+l$ lies in a block of epoch $L$, then $\log t\ge uL\log R$ and $g_p(t)\ge H_L t^{H_L}$, giving
+\[
+ |x_t|\le U_je^{-g_p(t)}\le L\exp(-H_L t^{H_L}).
+\]
+Since $t^{H_L}=\exp(\log t/\sqrt L)\ge\exp\sqrt{u\log R\,\log t}$ and $L\le\log t/(u\log R)$, we have $|x_t|\le t^{-3}$ for large $L$. Thus $x\in\ell^1$.
+
+\emph{Step 5: the other blocks, seen from a center.} Let $n$ be a start in the interval $[s,s+w_jN)$ of task $p=(a,b)=p_{jk}$ in epoch $L$. The operator $T_p^n$ annihilates all blocks at smaller coordinates. By the choice of $S_j$, later blocks in the same interval contribute less than $\varepsilon_j/3$ to $\norm{T_p^nx-y_j}_1$. Now let $t$ be a coordinate in a later interval, belonging to a task $p'=(a',b')=p_{j'k'}$ of some epoch $L'\ge L$. Coordinate $t-n$ of $T_p^nx$ has modulus at most
+\[
+ U_{j'}\exp\{g_p(t)-g_p(t-n)-g_{p'}(t)\}\le L'\exp\{g_p(t)-g_p(t-n)-g_{p'}(t)\},
+\]
+and we claim that
+\begin{equation}\label{upperinter}
+     g_p(t)-g_p(t-n)-g_{p'}(t)\le -\tfrac12 H_{L'}(t-n)^{H_{L'}} .
+\end{equation}
+
+First suppose $L'=L$. Task $p'$ was still available when $p$ was selected at $s$, so $g_p(s)\le g_{p'}(s)$, meaning $s^{b-b'}\le a'/a\le1/H_L$. Set $\omega=(b-b')_+$. Then
+\[
+ \omega\le\frac{\log(1/H_L)}{\log s}=o(1),\qquad
+ g_{p'}(t)\ge g_p(t)(s/t)^\omega,
+\]
+the second bound holding because $g_{p'}(t)/g_p(t)=(g_{p'}(s)/g_p(s))(t/s)^{b'-b}$ and $t\ge s$. Also $n<2s$ and $t-s\le2(t-n)$, since $n$ lies in the first half of its interval and $t$ lies past that interval. If $t\le4n$, then $s/t\ge1/8$, so for large $L$,
+\[
+ 1-(s/t)^\omega\le 8\omega(1-s/t)\le16\omega(1-n/t)\le\tfrac12(1-n/t)^b .
+\]
+Multiplying by $g_p(t)$ gives $g_p(t)-g_{p'}(t)\le\tfrac12g_p(t-n)$, so the left side of~\eqref{upperinter} is at most $-\tfrac12g_p(t-n)\le-\tfrac12H_L(t-n)^{H_L}$. If $t>4n$, then since $g_p(k)/k$ is nonincreasing,
+\[
+ g_p(t)-g_p(t-n)\le (n/t)g_p(t)
+       \le (n/t)(t/s)^\omega g_{p'}(t)\le 2^\omega(n/t)^{1-\omega}g_{p'}(t)\le \tfrac12g_{p'}(t)
+\]
+for large $L$, so the left side of~\eqref{upperinter} is at most $-\tfrac12g_{p'}(t)\le-\tfrac12H_Lt^{H_L}$.
+
+Now suppose $L'>L$. Then $n<2R^{2uL}\le2t^{2/B}$, because $t\ge R^{uL'}\ge R^{uBL}$. Since $b-b'\le\Delta$,
+\begin{equation}\label{epochratio}
+ \frac{g_p(t)-g_p(t-n)}{g_{p'}(t)}
+       \le\frac{(n/t)\,t^{b}}{H_{L'}t^{b'}}\le 2 H_{L'}^{-1}t^{2/B+\Delta-1}=o(1),
+\end{equation}
+as $2/B+\Delta<1$ and $\log t\ge uL'\log R$. Hence the left side of~\eqref{upperinter} is at most $-\tfrac12g_{p'}(t)\le-\tfrac12H_{L'}t^{H_{L'}}$. This establishes~\eqref{upperinter}.
+
+\emph{Step 6: from a center to nearby parameters.} Suppose $p_0\in K$ satisfies $|p_0-p_{jk}|<e^{-k}$, where $p=p_{jk}$ is a task of epoch $L$, and let $n$ be a start of this task. Both profiles vanish at $t=0$. For integers $1\le t\le 2 R^{2uL}$, the mean value theorem gives
+\[
+ |g_{p_0}(t)-g_p(t)|\le e^{-k}(t+t\log t)=O(LR^{2uL}e^{-L})=o(1),
+\]
+since $k\ge L$ and $2u\log R<1$. Thus $T_{p_0}^nx$ agrees with $y_j$ on $\{0,\ldots,d_j\}$ up to factors $e^{o(1)}$, giving an error $o(1)$ for fixed $j$, and for $t$ in the same epoch, coordinate $t-n$ of $T_{p_0}^nx$ equals that of $T_p^nx$ times $e^{o(1)}$. For $t$ in a later epoch,~\eqref{epochratio} still holds with $p_0$ in place of $p$, since $p_0\in K$ has coefficient at most one and exponent inside the interval defining $\Delta$. Therefore, for $t$ in a later interval, coordinate $t-n$ of $T_{p_0}^nx$ has modulus at most
+\[
+       e^{o(1)} L'\exp\{-\tfrac12H_{L'}v^{H_{L'}}\},\qquad v=t-n.
+\]
+In the same epoch we have $v\ge w_j N/2\ge \vartheta R^{uL}/(2L)$, while in later epochs $v\ge t/2$. In either case $\log v\ge \zeta L'$ for a fixed $\zeta>0$, so $v^{H_{L'}}\ge\exp\sqrt{\zeta\log v}$ and the bound above is at most $v^{-3}$ for large $L$, uniformly. Since distinct coordinates $t$ give distinct values of $v$, all later intervals together contribute $o(1)$. Putting everything together,
+\[
+ \norm{T_{p_0}^nx-y_j}_1\le o(1)+e^{o(1)}\varepsilon_j/3+o(1)<\varepsilon_j
+\]
+for fixed $j$ and large $k$.
+
+\emph{Step 7: density.} Let $p_0\in K$ and let $V\subset\ell^1$ be nonempty and open. By Step~1, one of the modified sequences contains $p_0$ in infinitely many of its balls. Pick $j$ so that the $j$th triple pairs this sequence with a target and tolerance satisfying $B(y_j,\varepsilon_j)\subset V$. For every large $k$ with $|p_0-p_{jk}|<e^{-k}$, task $p_{jk}$ receives an interval at some scale $N$ containing at least $w_jN/(4S_j)$ starts, and by Step~6 all of them lie before time $2N$ and give visits of $x$ to $V$ under $T_{p_0}$. Because distinct epochs use distinct scales, this happens for infinitely many $N$, giving upper density at least $w_j/(8S_j)$. Finally, the inclusions of $\ell^1$ into $\ell^q$ and into $c_0$ are continuous with dense range and commute with the shifts, so the result carries over to these spaces.
+\end{proof}
+
+\begin{cor}\label{cantor}
+Even along the line $b=1$, there are uncountable compact sets of Hausdorff dimension zero on both sides of the condition in Theorem~\ref{uppercover}.
+\end{cor}
+\begin{proof}
+Pick positive numbers $(\tau_j)_{j\ge0}$ with $\tau_0\le1/2$ and $\tau_{j+1}<\tau_j/4$. Start with the coefficient interval $[1/2,1/2+\tau_0]$ and replace each interval of level $j$, which has length $\tau_j$, by its two end subintervals of length $\tau_{j+1}$. The limit set, placed on the line $b=1$, is a Cantor set in $P$. Level $j$ has $2^j$ intervals, separated by gaps of length greater than $2\tau_j$. The set has Hausdorff dimension zero whenever $2^j \tau_j^t\to0$ for every $t>0$. Let $K_1$ be built from $\tau_j=\exp(-4\cdot 2^{j})$ and $K_2$ from $\tau_j=\exp(-4\cdot 2^{j/2})$. In both cases $\tau_{j+1}/\tau_j\le e^{-4(\sqrt2-1)}<1/4$, and both sets have Hausdorff dimension zero.
+
+The set $K_1$ satisfies~\eqref{upperlist} using a single sequence. For $2^j\le k<2^{j+1}$, let $p_k$ be the left endpoints of the $2^j$ intervals of level $j$. Each point of $K_1$ lies in an interval of every level $j$, so it lies within $\tau_j<e^{-k}$ of one of these centers $p_k$. Hence it belongs to $B(p_k,e^{-k})$ for infinitely many $k$.
+
+The set $K_2$ fails~\eqref{upperlist}. Let $\pi$ be the probability measure on $K_2$ assigning measure $2^{-j}$ to each interval of level $j$. For $k\ge4$, pick $j$ with $\tau_{j+1}<e^{-k}\le \tau_j$, meaning $4\cdot2^{j/2}\le k<4\cdot2^{(j+1)/2}$. Any ball of radius $e^{-k}\le\tau_j$ meets at most one interval of level $j$, because adjacent intervals are separated by more than $2\tau_j$. Thus its $\pi$-measure is at most $2^{-j}<32/k^2$. By the Borel--Cantelli lemma, $\limsup_kB(p_k,e^{-k})$ has $\pi$-measure zero for every sequence of centers, and so does any countable union of such sets.
+\end{proof}
+
+Since $\Delta=0$ for both sets, Theorem~\ref{uppercover} shows that $K_1$ admits a common upper frequently hypercyclic vector while $K_2$ admits none.
+
+\subsection*{Positive lower density}
+Positive lower density is much stricter. Visit sets of distinct parameters to the ball around $e_0$ are nearly disjoint, leaving room for only countably many parameters, and comparing two parameters at a single time forces their exponents to match.
+
+\begin{thm}\label{fhc}
+A nonempty $K\subset P$ admits a common frequently hypercyclic vector if and only if
+\[
+ K\subset [\alpha,1]\times\{b\}
+ \quad\text{for some }\alpha,b>0,\qquad K\text{ is countable}.
+\]
+\end{thm}
+
+\begin{proof}
+\emph{Necessity.} Let $x$ be a common frequently hypercyclic vector for $K$ and set $A_p=\{n:\norm{T_p^n x-e_0}<1/4\}$. If $n\in A_p\cap A_{p'}$, then $|g_p(n)-g_{p'}(n)|\le\log(5/3)$, just as in the proof of Theorem~\ref{ufhc}. For distinct parameters $p,p'$, we have $|g_p(n)-g_{p'}(n)|\to\infty$, so $A_p\cap A_{p'}$ is finite. On any finite subfamily, the lower densities of the sets $A_p$ therefore sum to at most one. Since each lower density is positive, $K$ must be countable.
+
+Fix $p=(a,b)\in K$ and pick $0<\rho<1$ smaller than half the lower density of $A_p$. Then $A_p$ meets $[\rho m,m)$ for every sufficiently large integer $m$; otherwise $|A_p\cap[0,m)|\le\rho m+1$. Take $p'=(a',b')\in K$. Choose a large $m\in A_{p'}$ and a time $n\in A_p\cap[\rho m,m)$. Coordinate $m-n$ of $T_p^n x$ has modulus below $1/4$, while coordinate zero of $T_{p'}^m x$ has modulus above $3/4$. By~\eqref{power} and $n\ge\rho m$,
+\[
+ \tfrac14>e^{g_p(m)-g_p(m-n)}|x_m|
+ >\tfrac34\exp\bigl(a[1-(1-\rho)^b]m^b-a'm^{b'}\bigr).
+\]
+Because $m$ can be taken arbitrarily large, we get $b'\ge b$. Swapping the roles of $p$ and $p'$ gives $b'=b$. With $p$ fixed and $b'=b$, the same bound gives $a'\ge a[1-(1-\rho)^b]>0$ for every $p'\in K$.
+
+\emph{Sufficiency.} Suppose $K\subset[\alpha,1]\times\{b\}$ is countable. Enumerate by $j\ge1$ all triples $(a_j,y_j,\varepsilon_j)$ with $(a_j,b)\in K$, $y_j$ in a countable dense set of finitely supported targets, and $\varepsilon_j=1/s$, $s\in\N$. Set $p_j=(a_j,b)$ and $g_j=g_{p_j}$, let $y_j$ be supported in $\{0,\ldots,d_j\}$, and define $U_j=e^{d_j}\norm{y_j}$. Choose integers $S_j>d_j$ with
+\[
+ U_j\sum_{\mu\ge1}e^{-\alpha(\mu S_j)^b}<\varepsilon_j/2,
+\]
+and an integer $R>4$ with $(2/R)^b\le\alpha/2$.
+
+We construct the vector in stages $k=1,2,\ldots$. Stage $k$ serves index $j=1+\nu_2(k)$, where $\nu_2(k)$ is the exponent of $2$ in $k$; thus each $j$ is served with bounded gaps. Skip stage $k$ if $U_j>\exp(\alpha R^{kb}/4)$ or $d_j>R^k/2$, which happens only finitely often for each fixed $j$. Otherwise, let the starts be the integers $m=R^k+\mu S_j$ with $\mu\ge0$ and $m+d_j\le 2R^k$, and at each start place the block
+\begin{equation}\label{frequentblock}
+ x_{m+l}=(y_j)_l\exp(g_j(l)-g_j(m+l)),\qquad 0\le l\le d_j.
+\end{equation}
+Set all remaining entries of $x$ to zero. The blocks have disjoint supports. A block at start $m$ of stage $k$ has norm at most $U_je^{-\alpha m^b}\le e^{-3\alpha m^b/4}$, so the sum of the block norms is finite.
+
+Let $n$ be a start of a stage $k$ serving $j$. Under $T_{p_j}^n$, the block at $n$ reproduces $y_j$ and earlier blocks vanish. By~\eqref{power} and~\eqref{frequentblock}, later blocks in the same stage contribute at most $U_j\sum_{\mu\ge1}e^{-\alpha(\mu S_j)^b}<\varepsilon_j/2$. Any block from a later stage $k'$ serving $j'$ starts at some $m\ge R^{k'}\ge Rn/2$. Subadditivity of $t^b$ gives
+\[
+ g_j(m+l)-g_j(m+l-n)\le n^b\le\alpha m^b/2,
+\]
+so under $T_{p_j}^n$ this block has norm at most $U_{j'}e^{-\alpha m^b/2}\le e^{-\alpha m^b/4}$. All blocks from later stages together have norm at most $\sum_{m\ge Rn/2}e^{-\alpha m^b/4}$, which goes to zero as $n\to\infty$. Thus, for fixed $j$, all sufficiently late starts of stages serving $j$ give visits of $x$ to $B(y_j,\varepsilon_j)$ under $T_{p_j}$.
+
+Fix $j$. Any sufficiently late stage $k$ serving $j$ provides at least $R^k/(2S_j)$ such visits. For large $M$, let $k$ be the last stage serving $j$ with $2R^k\le M$. Then $M<2R^{k+2^j}$, so the fraction of visits up to $M$ is at least $1/(4S_jR^{2^j})$. Since every parameter in $K$, target, and tolerance appears in some triple, $x$ is frequently hypercyclic for every $T_p$, $p\in K$.
+\end{proof}
+
+\section{A covering condition for products}\label{products}
+
+For a finite sequence of nonnegative numbers $s=(s_i)$, let $[s]_X$ denote its $\ell^q$ norm when $X=\ell^q$ and its maximum when $X=c_0$, taking the value zero for the empty sequence. Equip $X^D$ with the maximum norm. For $p=(p_1,\ldots,p_D)\in P^D$, set $g_r(n)=a_r n^{b_r}$ where $p_r=(a_r,b_r)$, and let $T(p)$ act by $T_{p_r}$ on coordinate $r$.
+
+A common hypercyclic vector for the products needs blocks at suitable times $n_i$; below, $c_{ri}$ represents the logarithm of the scale used to build the block at time $n_i$ in coordinate $r$. Condition~\eqref{cover} means every parameter finds a time where all $D$ shifts read their block at the intended scale. By itself this does not bound interference from other blocks, which condition~\eqref{shadows} measures directly. Both conditions are inequalities involving only finitely many profile values, with no vectors in $X$ and no open target sets.
+
+\begin{thm}\label{product}
+Let $K\subset P^D$ be nonempty and compact. The family $(T(p))_{p\in K}$ has a common hypercyclic vector if and only if the following condition holds. For every integer $N\ge1$ and every $0<\delta<1$ there exist integers
+\[
+ N\le n_1<\cdots<n_L,\qquad n_{i+1}-n_i>N,
+\]
+and real numbers $c_{ri}$, $1\le r\le D$, $1\le i\le L$, such that for each $p\in K$ some single index $i$ satisfies, for all $r$,
+\begin{align}
+ |g_r(n_i)-c_{ri}|&<\delta,\label{cover}\\
+ \left[\left(\exp\{g_r(n_l)-g_r(n_l-n_i)-c_{rl}\}\right)_{l>i}\right]_X&<\delta.\label{shadows}
+\end{align}
+When this condition holds, the common hypercyclic vectors form a dense $G_\delta$.
+\end{thm}
+
+\begin{proof}
+\emph{Necessity.} Let $x=(x^{(r)})$ be common hypercyclic and fix $N$ and $\delta$. Let the target $y$ equal $1$ on $0,\ldots,N$ and $0$ elsewhere in every coordinate $r$. Choose $\varepsilon>0$ small enough that
+\[
+ \varepsilon<1/4,\qquad 2\varepsilon<\delta,\qquad
+ \varepsilon/(1-\varepsilon)<e^{-2(N+1)}/2.
+\]
+For every $p\in K$, the orbit of $x$ under $T(p)$ enters the ball $B(y,\varepsilon)$ at some time $n\ge N$, because a dense orbit visits every nonempty open set infinitely often. For fixed $n$, the set of $p\in K$ with a visit at time $n$ is relatively open in $K$. By compactness, finitely many times suffice. Keep those times visited by at least one parameter and list them in increasing order as $n_1<\cdots<n_L$.
+
+\emph{The gaps.} Suppose two of these times $n<m$ satisfy $u=m-n\le N$, and set $v=N+1-u$, so $1\le v\le N$. Let $g$ be the first profile of a parameter with a visit at time $n$, and $g'$ the first profile of a parameter with a visit at time $m$ (possibly another parameter). By~\eqref{power}, at time $n$, entries $u$ and $N+1$ of the first coordinate are $e^{g(m)-g(u)}x^{(1)}_m$ and $e^{g(m+v)-g(N+1)}x^{(1)}_{m+v}$; the first has modulus above $1-\varepsilon$ and the second below $\varepsilon$. Because $0\le g(k+1)-g(k)\le1$ for every profile in the power family,
+\[
+ |x^{(1)}_{m+v}|/|x^{(1)}_m|\le e^v\varepsilon/(1-\varepsilon).
+\]
+At time $m$, entries $0$ and $v$ are $e^{g'(m)}x^{(1)}_m$ and $e^{g'(m+v)-g'(v)}x^{(1)}_{m+v}$, both within $\varepsilon$ of $1$, so that same ratio is at least $e^{-v}(1-\varepsilon)/(1+\varepsilon)$. This contradicts the choice of $\varepsilon$, proving $n_{i+1}-n_i>N$.
+
+\emph{The two conditions.} Set $c_{ri}=-\log|x^{(r)}_{n_i}|$. This is finite because at a visit at time $n_i$, coordinate zero, $e^{g_r(n_i)}x^{(r)}_{n_i}$, lies within $\varepsilon$ of $1$. Suppose $p\in K$ has a visit at time $n_i$. Then $|e^{g_r(n_i)-c_{ri}}-1|<\varepsilon$, which gives~\eqref{cover} since $2\varepsilon<\delta$. For $l>i$, coordinate $n_l-n_i>N$ of $T_{p_r}^{n_i}x^{(r)}$ has modulus $\exp\{g_r(n_l)-g_r(n_l-n_i)-c_{rl}\}$, where $y$ is zero. Hence the left side of~\eqref{shadows} is at most $\norm{T_{p_r}^{n_i}x^{(r)}-y^{(r)}}<\varepsilon<\delta$.
+
+\emph{Sufficiency.} Assume the condition holds. Fix a target $y$ supported in $\{0,\ldots,d\}$ in every coordinate and a tolerance $\varepsilon>0$. Pick $0<\delta<1$ small enough that
+\[
+ (e^{3\delta}-1)\norm{y}+e^{2d+1}\norm{y}\delta<\varepsilon.
+\]
+The sets of those $p\in K$ satisfying $|g_r(j)-g_r^*(j)|<\delta$ for $0\le j\le d$ and all $r$, for the profiles $g_r^*$ of a center $p^*\in K$, are relatively open and cover $K$. By compactness finitely many of them cover $K$; enlarge each to the compact patch obtained by replacing $<\delta$ with $\le\delta$. Fix a patch $C$, a finitely supported vector $z$, and $\varrho>0$. We build a finitely supported $w$ with $\norm{w}<\varrho$ and an integer $M$ so that every $p\in C$ has some time $n\le M$ with $\norm{T(p)^n(z+w)-y}<\varepsilon$.
+
+\emph{Preliminaries.} Compactness yields $\alpha,\gamma>0$ with $g_r(n)\ge\alpha n^\gamma$ for all $p\in K$ and all $r$. For $g(t)=at^b$ with $a,b\in(0,1]$, differentiating gives
+\[
+ |(g(t)/t)'|=a(1-b)t^{b-2}\le \frac1{t\log t}\qquad (t>1),
+\]
+since $(1-b)\log t\cdot e^{-(1-b)\log t}\le1$. Thus, for integers $n>\max(d,1)$ and $0\le j\le d$,
+\[
+ |g(n+j)-(1+j/n)g(n)|=(n+j)\left|\frac{g(n+j)}{n+j}-\frac{g(n)}{n}\right|\le \frac{2d}{\log n}.
+\]
+Choose an integer $N>d$ past the support of $z$ and large enough that
+\[
+ 2d/\log N+d\delta/N\le\delta,\qquad \alpha N^\gamma>1,\qquad e^{d+1}\norm{y}\sum_{m\ge N}e^{-\alpha m^\gamma}<\varrho .
+\]
+Take the times $n_i$ and numbers $c_{ri}$ supplied by the condition for this $N$ and $\delta$, and drop any time whose index serves no parameter of $C$. The condition still holds on $C$, because dropping times only reduces the left side of~\eqref{shadows}. Every remaining time $n_i$ satisfies~\eqref{cover} for some $p\in C$, so $c_{ri}>\alpha n_i^\gamma-1>0$.
+
+\emph{The vector.} Set
+\[
+ w^{(r)}_{n_i+j}=y^{(r)}_j\exp\{g_r^*(j)-(1+j/n_i)c_{ri}\}\qquad (0\le j\le d)
+\]
+and zero elsewhere. The blocks are disjoint because $n_{i+1}-n_i>N>d$. Since $g_r^*(j)\le d$ and $(1+j/n_i)c_{ri}\ge c_{ri}\ge\alpha n_i^\gamma-1$, we obtain $\norm{w}\le e^{d+1}\norm{y}\sum_{m\ge N}e^{-\alpha m^\gamma}<\varrho$. Set $M=n_L$.
+
+\emph{The estimate.} Let $p\in C$ and let $i$ be the index from the condition. The operator $T(p)^{n_i}$ kills $z$ and all earlier blocks. In coordinate $r$, entry $j\le d$ of $T_{p_r}^{n_i}w^{(r)}$ is $y^{(r)}_j$ times the exponential of
+\[
+ [g_r^*(j)-g_r(j)]+[g_r(n_i+j)-(1+j/n_i)g_r(n_i)]+(1+j/n_i)[g_r(n_i)-c_{ri}],
+\]
+which has modulus at most $\delta+2d/\log N+(1+d/N)\delta\le3\delta$. Thus the error on the target coordinates is at most $(e^{3\delta}-1)\norm{y}$. For $l>i$, entry $j$ of the $l$th block shifts to coordinate $n_l-n_i+j>d$ and becomes
+\[
+ y^{(r)}_j\exp\{g_r^*(j)-(1+j/n_l)c_{rl}+g_r(n_l+j)-g_r(n_l+j-n_i)\}.
+\]
+By monotonicity of $g_r$, the increment estimate, and $c_{rl}>0$, its modulus is at most
+\[
+ e^{2d}|y^{(r)}_j|\exp\{g_r(n_l)-g_r(n_l-n_i)-c_{rl}\}.
+\]
+Because the blocks have disjoint supports,~\eqref{shadows} implies that all later blocks together have norm at most $e^{2d}\norm{y}\delta$. By the choice of $\delta$, the total error is less than $\varepsilon$.
+
+\emph{Conclusion.} This follows the compactness and Baire argument of Theorem~\ref{main}. For compact $C\subset K$, the set of $x$ such that every $p\in C$ has some time $n$ with $\norm{T(p)^nx-y}<\varepsilon$ is open, by continuity of $p\mapsto T(p)^nx$ and $\norm{T(p)^n}\le e^n$. It is dense for each patch by the construction above. Intersecting over the finitely many patches, over a countable dense set of finitely supported targets, and over $\varepsilon=1/s$ gives the set of common hypercyclic vectors, which is a dense $G_\delta$.
+\end{proof}
+
+\subsection*{Rectangles with unequal exponents}
+\begin{thm}\label{box}
+Fix $b_1,\ldots,b_D\in(0,1]$ and vary the coefficients independently in nondegenerate compact intervals of $(0,1]$. The product family has a common hypercyclic vector if and only if $\sum_r b_r\le1$. In this case the common hypercyclic vectors form a dense $G_\delta$.
+\end{thm}
+
+Necessity is a volume count. For sufficiency, a curve $\phi$ sweeps out the coefficient box, and we build the block at time $n_i$ for the point $\phi(t_i)$, advancing $t_i$ in steps proportional to $1/n_i$. Since $\sum 1/n_i$ diverges, the curve is covered completely, and the H\"older exponent $b_r$ in coordinate $r$ matches the step $1/n_i$ to the window width $n_i^{-b_r}$ in~\eqref{cover}.
+
+\begin{proof}
+Let $I$ be the coefficient box, formed as the product of the given intervals.
+
+\emph{Necessity.} Assume a common hypercyclic vector exists and apply Theorem~\ref{product} for a fixed $\delta$ and any $N\ge1$. At time $n_i$, condition~\eqref{cover} restricts $a_r$ to an interval of length $2\delta n_i^{-b_r}$, so the coefficients served by index $i$ lie in a box of volume at most $(2\delta)^D n_i^{-\sum b_r}$. These boxes cover $I$. When $\sum b_r>1$, the sum of their volumes is at most $(2\delta)^D\sum_{n\ge N}n^{-\sum b_r}$, which goes to zero as $N\to\infty$, whereas $I$ has positive volume.
+
+\emph{Sufficiency: the curve.} Assume $\sum_rb_r\le1$. We adapt the space-filling curve argument of~\cite{CostaSelf} to unequal exponents. We need a continuous surjection $\phi=(\phi_1,\ldots,\phi_D)$ from $[0,1]$ onto $I$ satisfying
+\[
+ |\phi_r(t)-\phi_r(u)|\le C|t-u|^{b_r}\quad(1\le r\le D).
+\]
+Choose $\beta_r\ge b_r$ with $\sum_r\beta_r=1$. We cut the box repeatedly, one coordinate axis per cut. Let $m_r(k)$ count the cuts along axis $r$ among the first $k$ cuts. For the next cut, pick any $r$ with $m_r(k)<(k+1)\beta_r$; such an axis exists since $\sum_rm_r(k)=k<(k+1)\sum_r\beta_r$. By induction, $m_r(k)\le k\beta_r+1$ for every $r$, so $m_r(k)=k-\sum_{r'\ne r}m_{r'}(k)\ge k\beta_r-(D-1)$.
+
+At level $k$, partition $[0,1]$ into $3^k$ equal subintervals and $I$ into $3^k$ boxes, one for each subinterval. Orient each box from one vertex (its entry) to the opposite vertex (its exit). To move to level $k+1$, trisect every subinterval and slice its box into three slabs along the chosen axis. Match the slabs to the three subintervals in order from entry to exit. Every slab keeps the box's orientation along the cut axis, while the middle slab—and only the middle slab—reverses all other coordinate directions. Then the exit of each slab equals the entry of the next, while the entry of the first slab and the exit of the third match those of the original box. Let $\phi^{(k)}$ be the piecewise linear curve that travels on each level-$k$ subinterval from the entry to the exit of its box. At level $k$, side $r$ of a box has length at most $3^{-m_r(k)}\le3^{D-1-kb_r}$, and every later curve maps a level-$k$ subinterval into its box. Hence the curves $\phi^{(k)}$ converge uniformly to a continuous map $\phi$. Every point of $I$ is reached because it lies in a nested chain of closed boxes across all levels. Two times within distance $3^{-k}$ lie in the same or adjacent level-$k$ subintervals, whose boxes share a point. Choosing $3^{-k-1}<|t-u|\le3^{-k}$ gives the required H\"older bound with $C=2\cdot3^D$.
+
+\emph{Sufficiency: the condition of Theorem~\ref{product}.} Let $\alpha>0$ be a lower bound for all coefficients, and let $N$ and $\delta$ be given. Pick an integer $S>N$ such that
+\[
+ \sum_{j\ge1}\exp(-\alpha(jS)^{b_r}/2)<\delta
+ \quad\text{for every }r ,
+\]
+pick $R>1$ with $R^{-b_r}\le\alpha/2$ for every $r$, and choose $\tau>0$ small enough that
+\[
+ C\tau^{b_r}<\delta,\qquad C(\tau R/S)^{b_r}\le\alpha/2
+ \quad\text{for every }r.
+\]
+Set $n_i=iS$, $t_1=0$, and $t_{i+1}=\min(1,t_i+\tau/n_i)$, stopping at the first index $L$ where $t_L=1$. This list is finite because the harmonic series diverges. Set $c_{ri}=\phi_r(t_i)n_i^{b_r}$.
+
+Given $a\in I$, write $a=\phi(t)$ and pick $i$ with $t_i\le t\le t_{i+1}$. Then
+\[
+ |g_r(n_i)-c_{ri}|=|\phi_r(t)-\phi_r(t_i)|\,n_i^{b_r}\le C\tau^{b_r}<\delta,
+\]
+which establishes~\eqref{cover}. For $l>i$, set $m=n_l-n_i=(l-i)S$. The exponent in~\eqref{shadows} is $(a_r-\phi_r(t_l))n_l^{b_r}-a_r m^{b_r}$. If $n_l\le Rn_i$, then $0\le t_l-t\le(l-i)\tau/n_i=\tau m/(Sn_i)$, so
+\[
+ (a_r-\phi_r(t_l))n_l^{b_r}-a_r m^{b_r}
+ \le (C(\tau R/S)^{b_r}-\alpha)m^{b_r}
+ \le-\alpha m^{b_r}/2 .
+\]
+If $n_l>Rn_i$, subadditivity of $t^{b_r}$ bounds the same exponent by $n_i^{b_r}-\alpha n_l^{b_r}\le-\alpha n_l^{b_r}/2\le-\alpha m^{b_r}/2$. Thus the left side of~\eqref{shadows} is at most $\sum_{l>i}\exp(-\alpha((l-i)S)^{b_r}/2)<\delta$ by the choice of $S$. Theorem~\ref{product} then completes the proof, covering equality as well.
+\end{proof}
+
+\begin{rem}
+Things change when the coordinates share parameters. For any fixed $\lambda_1,\ldots,\lambda_D>0$, we expect the products whose $r$th factor has profile $\lambda_r an^b$ to admit common hypercyclic vectors as $a,b$ vary over $(0,1]$. We sketch the idea without giving full details. Apply the construction of Lemma~\ref{finite} to $g(n)=an^b$ using the same index $i$ across all coordinates. In coordinate $r$, scale the rates and initial values $g_*(j)$ by $\lambda_r$. The exponent error then becomes at most $2\lambda_r\eta$ and the multiplier for a later block becomes $e^{2\lambda_r\eta-\lambda_r\kappa m^\gamma}$. The parameters $\eta,S,N$ can be chosen simultaneously for all finitely many coordinates.
+\end{rem}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is the covering test~\eqref{upperlist} sufficient for a common upper frequently hypercyclic vector when the exponents of $K$ have infimum $0$ and supremum $1$? In the proof of Theorem~\ref{uppercover}, blocks from different epochs are compared using~\eqref{epochratio}, which goes to zero only when $2/B+\Delta<1$.
+\item Theorem~\ref{product} characterizes compact sets $K\subset P^D$ admitting a common hypercyclic vector, but it requires finding times and numbers $c_{ri}$. Can we describe the compact sets with a common hypercyclic vector purely from the geometry of $K$? Theorem~\ref{box} gives such a description for coefficient boxes with fixed exponents. Its proof uses the fixed exponents in two places—for the volume count and as the H\"older exponents of the curve—so it does not extend directly when the exponents vary as well.
+\item Which lower growth conditions can replace condition~(2) of Theorem~\ref{main}? The bound $g(n)\ge\alpha n^\gamma$ enters through the series~\eqref{tailchoice}, which must be small uniformly over the class, and through the term $\tfrac12\alpha t^{\gamma-1}$ in the rates of Lemma~\ref{rate}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was carried out with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), linked to Math Brain~\cite{MathBrainRepo} and operating within the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain stored earlier arguments, calculations, and audit objections so each agent could build on the work of prior agents.
+
+\section*{Funding}
+This research received funding from the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711). It was also supported by the Simons Foundation through the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia via the BRAG Research Partnership. Google Cloud provided part of the computing resources through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author owns equity in Heights Labs and Convex Nexus Capital and holds a management position at Convex Nexus Capital. Both organizations appear in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper belongs to a research effort on AI systems investigating open problems in mathematics. The author selected the project, its aims, and its problem list—from which Question~10 of Costa Jr., Ernst, Mestiri and Mouze~\cite{CEMM} was drawn—and guided the agents' work. Prior results are those of Abakumov and Gordon~\cite{AG}, Costakis and Sambarino~\cite{CS}, Bayart, Costa Jr.\ and Menet~\cite{BCM}, Costa Jr., Ernst, Mestiri and Mouze~\cite{CEMM}, and He~\cite{He}, who resolved Question~10 for the family with weight products $\exp(an^b)$ as cited; the theorem for the broader class of decreasing average logarithmic weights and its proof are new. More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), contributed across this research program, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and running inside the Brain framework~\cite{BrainFramework}; the Brain preserved arguments, calculations, and audit objections so each agent started from earlier agents' work. For this paper, OpenAI Codex agents produced the power-family construction, decreasing-rate argument, density proofs, upper frequency test, covering criterion, and unequal-exponent construction, while Claude (Anthropic) checked the arguments and revised the prose. No proof assistant and no numerical computation was used. The human author directed and authorized releasing this paper, stands behind every mathematical claim, citation, and remaining error, and takes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{AG}
+E.~Abakumov and J.~Gordon, \emph{Common hypercyclic vectors for multiples of backward shift}, J.\ Funct.\ Anal.\
+\textbf{200} (2003), no.~2, 494--504. \url{https://doi.org/10.1016/S0022-1236(02)00030-7}
+
+\bibitem{BCM}
+F.~Bayart, F.~Costa Jr.\ and Q.~Menet, \emph{Common hypercyclic vectors and dimension of the parameter set}, Indiana
+Univ.\ Math.\ J.\ \textbf{71} (2022), no.~4, 1763--1795. \url{https://doi.org/10.1512/iumj.2022.71.9369};
+arXiv:2103.13152v1. Numbered statements are cited from arXiv:2103.13152v1.
+
+\bibitem{CEMM}
+F.~Costa Jr., R.~Ernst, M.~Mestiri and A.~Mouze, \emph{Existence and non-existence in common hypercyclicity and its
+frequent variants}, preprint, 2026. arXiv:2609.19219. \url{https://arxiv.org/abs/2609.19219}
+
+\bibitem{CostaSelf}
+F.~Costa Jr., \emph{Self-similar fractals and common hypercyclicity}, J.\ Funct.\ Anal.\ \textbf{287} (2024), no.~3,
+Paper No.~110473. \url{https://doi.org/10.1016/j.jfa.2024.110473}
+
+\bibitem{CS}
+G.~Costakis and M.~Sambarino, \emph{Genericity of wild holomorphic functions and common hypercyclic vectors}, Adv.\
+Math.\ \textbf{182} (2004), no.~2, 278--306. \url{https://doi.org/10.1016/S0001-8708(03)00079-3}
+
+\bibitem{He}
+Z.~He, \emph{Common hypercyclicity for all stretched-exponential shifts in the parameter square}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24800555}
+
+\bibitem{ShUFHC}
+Y.~Shmalo, \emph{Weighted upper frequent hypercyclicity for shifts with weight products $\exp(an^b)$}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25107951}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+\end{document}
